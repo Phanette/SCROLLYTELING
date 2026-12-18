@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scrollitelling Viking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400;1,700&family=Jacquard+24&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://use.typekit.net/fnq3czi.css">
+  <link rel="stylesheet" href="app.css">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="bitmap-intro.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <main id="stage">
+
+    <!-- intro bitmap -->
+    <section class="scene scene--intro" id="s-intro">
+      <div class="bitmap-intro" id="bitmap-illu-bateau"><canvas role="img" aria-label="illustration du bateau"></canvas></div>
+      <div class="titre">
+          <h1 class="titre__titre">Hilda Saga</h1>    
+          <h2 class="titre__texte">Scrolle pour découvrir l'histoire</h2>    
+          <img class="titre__fleche" src="assets/fléche.webp" alt="fléches vers le bas">
+      </div>
+    </section>
+
+    <!-- bateau navigation -->
+
+    <section class="scene scene--nav" id="s-nav">
+      <div class="nav__ciel"></div>
+      <div class="nav__bateau">
+        <img src="assets/illu-bateau-bitmap.webp" alt="Le drakkar prend la mer">
+        <!-- calque effets navigation -->
+        <div class="nav__calque" id="nav-calque"></div>
+      </div>
+      <div class="nav__mer" id="nav-mer"></div>
+      <div class="nav__brume"></div>
+
+
+      <!-- bulles dialogue -->
+      <div class="bulle narration--queue-sn" style="left:10%; top:70%" data-debut="5" data-vitesse="0.12">
+          <p class="bulle__texte">Hilda part donc en quête du Vinland, en utilisant comme prétexte une étude sur la population viking. </p>
+          <span class="bulle__fleche"></span>
+      </div>
+    </section>
+
+
+    <!-- carte -->
+    <section class="scene scene--carte" id="s-carte">
+      <div class="carte__frames" id="carte-frames"></div>
+    </section>
+
+
+
+    <section class="scene scene--royaume" id="s-royaume" data-duree="10">
+      <!-- zoom cadre royaume -->
+      <div class="roy__zoom" data-zoom data-reagit="zoom:1.05">
+        <div class="roy__cadre" id="roy-cadre">
+          <img class="roy__fond" src="assets/royaume/fond-sans-nuages.webp" alt="Un drakkar sur le fjord">
+          <div class="roy__rayons"></div>
+          <div class="roy__soleil"></div>
+          <!-- ciel effets royaume -->
+          <div class="roy__ciel" id="roy-ciel"></div>
+          <!-- premier plan terre -->
+          <img class="roy__terre" src="assets/royaume/terre.webp" alt="">
+          <div class="roy__mer" id="roy-mer"></div>
+          <!-- assombrissement soir -->
+          <div class="roy__soir" data-reagit="op:1"></div>
+          <!-- silhouette inconnu -->
+          <img class="roy__inconnu" src="assets/scenes/mage.webp" alt="Une silhouette sur la côte" data-reagit="op:.9">
+        </div>
+      </div>
+
+      <!-- bulles dialogue -->
+      <div class="bulles">
+        <div class="bulle bulle--queue-bg" style="left:80%; top:45%" data-qui="Hilda" data-debut="0.8" data-vitesse="0.12">
+          <p class="bulle__texte">C’est le Royaume-Uni ! </p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-hd" style="left:30%; top:70%" data-qui="Hilda" data-debut="3.8" data-vitesse="0.09">
+          <p class="bulle__texte"> Je vais visiter des ruines vikings et prouver que ma famille est passée par ici.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+          <div class="bulle narration--queue-sn" style="left:5%; top:90%" data-debut="4.7" data-vitesse="0.17">
+          <p class="bulle__texte">Hilda passe le reste de la journée à s’installer.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+
+        <div class="bulle narration--queue-sn" style="left:70%; top:10%" data-debut="0.8" data-vitesse="0.12">
+          <p class="bulle__texte">Pendant ses recherches, elle apprend que la population du Royaume-Uni est passée d’environ 500 667 en 700 à 730 974 personnes en 800, puis à 1 222 000 habitants en 900. Justement, les vikings étaient présents au Royaume-Uni en 793, puis se sont encore plus étendus dans les années 860.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
+    
+<section class="scene scene--ile" id="s-ile" data-duree="10">
+      <div class="ile__zoom" data-zoom>
+        <!-- zoom cadre ile -->
+        <div class="ile__cadre" id="ile-cadre" data-reagit="zoom:1.05">
+          <img class="ile__fond" src="assets/ile/fond-propre.webp" alt="Une île verte et un drakkar">
+          <!-- calques ambiance ile -->
+          <div class="ile__calque" id="ile-brume-fond"></div>
+          <div class="ile__calque" id="ile-ciel"></div>
+          <div class="ile__calque" id="ile-fumees"></div>
+          <!-- coque flottante ile -->
+          <div class="ile__drakkar ile__drakkar--coque" data-reagit="dx:-3, dy:.6, zoom:1.04">
+            <img src="assets/scenes/demi-coque.webp" alt="La moitié du drakkar, portée par les vagues">
+            <img class="ile__fillecoque" src="assets/scenes/fille.webp" alt="Hilda agrippée à la coque">
+          </div>
+          <div class="ile__calque" id="ile-mer"></div>
+          <div class="ile__calque" id="ile-brume-devant"></div>
+        </div>
+      </div>
+
+      <!-- bulles dialogue -->
+      <div class="bulles">
+        <div class="bulle bulle--queue-bd" style="left:34%; top:35%" data-qui="Hilda" data-debut="0.8" data-vitesse="0.12">
+          <p class="bulle__texte"> Je n’ai plus de bateau…</p>
+          <span class="bulle__fleche"></span>
+        </div>
+ >
+    </section>
+
+
+    <!-- dialogue feu camp -->
+    <section class="scene scene--sv scene--dialogue" id="s-dialogue" data-duree="16">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/scenes/dialogue-fond.webp" alt="Un feu de camp au bord de l'eau, le soir">
+          <div class="sv__calque" id="dial-lueur"></div>
+          <!-- personnages dialogue -->
+          <div class="sv__perso sv__mage" data-reagit="dx:-1.2, dy:.4">
+            <div class="respire"><img src="assets/scenes/mage.webp" alt="Le mage"></div>
+          </div>
+          <div class="sv__perso sv__fille sv__fille--dial" data-reagit="dx:1, dy:.3">
+            <div class="respire respire--b"><img src="assets/scenes/fille.webp" alt="Hilda"></div>
+          </div>
+          <div class="sv__calque" id="dial-braises"></div>
+          <!-- menace visuelle -->
+          <div class="sv__calque sv__menace" data-reagit="op:1"><i></i></div>
+        </div>
+      </div>
+         <div class="bulle narration--queue-sn" style="left:5%; top:90%" data-debut="0.8" data-vitesse="0.12">
+          <p class="bulle__texte">Au soir, elle part visiter des ruines vikings. Mais sur ce site, quelqu’un d’autre l’attend</p>
+          <span class="bulle__fleche"></span>
+        </div>
+
+      <div class="bulles">
+        <div class="bulle bulle--queue-bd" style="left:50%; top:70%" data-qui="Hilda" data-debut="4.4" data-vitesse="0.12">
+          <p class="bulle__texte">Qui êtes-vous ?</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bg" style="left:40%; top :50%" data-qui="Draugr" data-debut="8.4" data-vitesse="0.12">
+          <p class="bulle__texte">Tu n’as rien à faire ici. Rentre chez toi !</p>
+          <span class="bulle__fleche"></span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- tempete orage -->
+    <section class="scene scene--sv scene--tempete" id="s-tempete">
+      <div class="sv__zoom" data-zoom>
+        <!-- calques parallaxe tempete -->
+        <div class="sv__cadre" style="--ratio:1.7778" data-reagit="zoom:1.07, dx:-1">
+          <div class="tp"><img src="assets/scenes/tempete-ciel.webp" alt=""></div>
+          <div class="tp" data-prof=".1"><img class="tp__nuages tp__n1" src="assets/scenes/tempete-nuages-loin.webp" alt=""></div>
+          <div class="tp" data-prof=".2"><img class="tp__nuages tp__n2" src="assets/scenes/tempete-nuages-milieu.webp" alt=""></div>
+          <div class="tp" data-prof=".3"><img class="tp__nuages tp__n3" src="assets/scenes/tempete-nuages-proche.webp" alt=""></div>
+          <!-- eclairs -->
+          <div class="tp tp--eclairs">
+            <img class="tp__eclair tp__eclair--a" src="assets/scenes/tempete-eclair.webp" alt="">
+            <img class="tp__eclair tp__eclair--b" src="assets/scenes/tempete-eclair.webp" alt="">
+          </div>
+          <div class="tp" data-prof=".25"><img class="tp__mer tp__mer1" src="assets/scenes/tempete-mer-1.webp" alt=""></div>
+          <div class="tp" data-prof=".4"><img class="tp__mer tp__mer2" src="assets/scenes/tempete-mer-2.webp" alt=""></div>
+          <div class="tp" id="tp-bateau" data-reagit="dy:-1.2, dx:-.6"><img class="tp__bateau" src="assets/scenes/tempete-bateau.webp" alt="Un drakkar dans la tempête"></div>
+          <!-- moities bateau foudre -->
+          <div class="tp tp--moitie" id="tp-moitie-a"><img class="tp__bateau" src="assets/scenes/tempete-bateau.webp" alt=""></div>
+          <div class="tp tp--moitie" id="tp-moitie-b"><img class="tp__bateau" src="assets/scenes/tempete-bateau.webp" alt=""></div>
+          <div class="tp tp--coup" id="tp-coup"><img src="assets/scenes/tempete-coup-eclair.webp" alt=""></div>
+          <div class="tp" data-prof=".55"><img class="tp__mer tp__mer3" src="assets/scenes/tempete-mer-3.webp" alt=""></div>
+          <div class="tp" data-prof=".7"><img class="tp__mer tp__mer4" src="assets/scenes/tempete-mer-4.webp" alt=""></div>
+          <div class="sv__calque" id="tempete-pluie"></div>
+          <div class="sv__calque" id="tempete-embruns"></div>
+          <div class="sv__eclair"></div>
+          <div class="sv__calque tp__flash" id="tp-flash"></div>
+        </div>
+      </div>
+      <div class="bulles">
+        <div class="bulle bulle--queue-bd" style="left:8%; top:10%" data-qui="Hilda" data-debut="5.0" data-vitesse="2">
+          <p class="bulle__texte">AAAAAAAAAAAAAAAAAH !</p>
+          <span class="bulle__fleche"></span>
+        </div>
+ 
+      </div>
+    </section>
+
+    <!-- scene islande -->
+
+    <section class="scene scene--sv scene--islande" id="s-islande" data-duree="13">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.04">
+          <img class="sv__fond" src="assets/scenes/islande-fond.webp" alt="La côte islandaise, vue depuis la mer">
+          <div class="sv__calque" id="isl-brume"></div>
+          <div class="sv__calque" id="isl-vapeur"></div>
+          <div class="sv__calque" id="isl-ciel"></div>
+          <!-- radeau approche cote -->
+          <div class="sv__radeau sv__radeau--isl" data-reagit="dx:-9, dy:-7, zoom:.78">
+            <div class="flotte">
+              <img class="sv__bois" src="assets/scenes/radeau.webp" alt="Un radeau">
+              <img class="sv__fille sv__fille--radeau" src="assets/scenes/fille.webp" alt="Hilda sur le radeau">
+            </div>
+          </div>
+          <div class="sv__calque" id="isl-mer"></div>
+        </div>
+      </div>
+      <div class="bulles">
+        <div class="bulle narration--queue-sn" style="left:10%; top:70%" data-debut="0.7" data-vitesse="0.12">
+          <p class="bulle__texte">Peu après cet échange, Hilda arrive en Islande.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:10%; top:70%" data-debut="4.4" data-vitesse="0.12">
+          <p class="bulle__texte">Elle étudie et cherche aussi des matériaux pour reconstruire un bateau.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- scenes scenario -->
+    <section class="scene scene--sv scene--archives" id="s-archives" data-duree="22">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/scenes/archives-fond.webp" alt="Un bureau d'archiviste, la nuit, au bord d'un fjord">
+          <div class="sv__calque arch__rayon" data-prof=".3"></div>
+          <div class="sv__calque" id="arch-poussiere"></div>
+          <!-- personnage hilda -->
+          <div class="sv__perso arch__fille" data-reagit="dx:-2, dy:.3"><div class="respire"><img src="assets/scenes/fille.webp" alt="Hilda"></div></div>
+          <img class="bureau" src="assets/scenes/archives-bureau.webp" alt="" data-prof=".15">
+          <div class="arch__bougie"><i class="arch__lueur"></i><i class="arch__flamme"></i></div>
+        </div>
+      </div>
+      <div class="bulles">
+        <div class="bulle narration--queue-sn" style="left:10%; top:70%" data-debut="0.8" data-vitesse="0.12">
+          <p class="bulle__texte">Hilda est une jeune historienne norvégienne. Pendant ses recherches, elle découvre des traces   de ses ancêtres, des vikings, qui indiquent que des trésors sont cachés au Vinland, en actuelle Terre-Neuve, au Canada.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+
+        <div class="bulle narration--queue-sn" style="left:10%; top:70%" data-debut="6.5" data-vitesse="0.12">
+          <p class="bulle__texte">Malheureusement, tous ses collègues lui disent qu’elle a tort, que le Vinland n’existe pas… Mais Hilda est déterminée.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+
+
+        <div class="bulle bulle--queue-bd" style="left:35%; top:30%" data-qui="Hilda" data-debut="10.2" data-vitesse="0.12">
+          <p class="bulle__texte">Je vais prouver l’existence du Vinland, peu importe ce qu’ils me disent.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="scene scene--sv scene--malediction" id="s-malediction" data-duree="13">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/scenes/malediction-fond.webp" alt="Un plateau rocheux près des pierres dressées, de nuit">
+          <div class="sv__calque" id="mal-etoiles"></div>
+          <div class="sv__calque" id="mal-brume"></div>
+          <!-- cercle runique -->
+          <div class="mal__cercle" data-reagit="op:.85, zoom:1.15"><img src="assets/scenes/rune-cercle.webp" alt=""></div>
+          <div class="sv__perso mal__mage" data-reagit="dx:-.6"><div class="respire"><img src="assets/scenes/mage.webp" alt="L'inconnu lance sa malédiction"></div></div>
+          <!-- vrilles malediction -->
+          <svg class="mal__vrilles" viewBox="0 0 100 62.5" preserveAspectRatio="none" data-reagit="op:1">
+            <path id="mal-v1" d="M66 21 C54 14 48 30 36 24 S22 40 15 40" pathLength="100"/>
+            <path id="mal-v2" d="M66 22 C56 28 46 18 38 30 S24 34 15 42" pathLength="100"/>
+            <path id="mal-v3" d="M65 24 C58 34 44 38 34 34 S22 46 15 44" pathLength="100"/>
+          </svg>
+          <div class="sv__perso mal__fille" data-reagit="dx:-16, dy:.4"><div class="respire respire--b"><img src="assets/scenes/fille.webp" alt="Hilda"></div></div>
+        </div>
+      </div>
+            <div class="bulle narration--queue-sn" style="left:5%; top:80%" data-debut="0.7" data-vitesse="0.12">
+          <p class="bulle__texte">Hilda s’enfuit, mais le vieil homme, qui est en fait un Draugr, la maudit. </p>
+          <span class="bulle__fleche"></span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="scene scene--sv scene--matin" id="s-matin" data-duree="13">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/scenes/matin-fond.webp" alt="Le matin sur la côte britannique">
+          <div class="sv__calque" id="mat-brume"></div>
+          <div class="sv__calque" id="mat-mer"></div>
+          <div class="mat__drakkar" data-reagit="dx:18, dy:.4, zoom:.92"><div class="flotte"><img src="assets/ile/drakkar-seul.webp" alt="Le drakkar quitte la côte"></div></div>
+          <!-- nuages orage -->
+          <img class="sv__fond mat__orage" src="assets/scenes/matin-orage.webp" alt="" data-reagit="op:1, dx:-3">
+        </div>
+      </div>
+      <div class="bulles">
+
+                  <div class="bulle narration--queue-sn" style="left:5%; top:90%" data-debut="0.2" data-vitesse="0.12">
+          <p class="bulle__texte">Le lendemain, Hilda prend la mer pour les îles Féroé.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bd" style="left:10%; top:10%" data-qui="Hilda" data-debut="1.0" data-vitesse="0.12">
+          <p class="bulle__texte">Je me fiche des menaces de cet homme.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bg" style="left:32%; top:22%" data-qui="Hilda" data-debut="6.0" data-vitesse="0.12">
+          <p class="bulle__texte">Je vais continuer mes recherches puis reprendre la mer. </p>
+          <span class="bulle__fleche"></span>
+        </div>
+                    <div class="bulle narration--queue-sn" style="left:60%; top:82%" data-debut="8" data-vitesse="0.12">
+          <p class="bulle__texte">Malheureusement, elle n’est pas au bout de ses surprises.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--sv scene--derive" id="s-derive" data-duree="13">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/scenes/derive-fond.webp" alt="L'aube après la tempête">
+          <div class="sv__calque" id="der-brume"></div>
+          <div class="sv__calque" id="der-mer"></div>
+          <div class="sv__fond der__loin" data-prof=".3"><img src="assets/scenes/derive-epave-loin.webp" alt="L'autre moitié du bateau coule au loin"></div>
+          <div class="sv__fond der__epave" data-reagit="dx:2.5, dy:.5">
+            <div class="flotte"><img class="sv__fond" src="assets/scenes/derive-epave.webp" alt="La moitié du drakkar"><img class="der__fille" src="assets/scenes/fille.webp" alt="Hilda agrippée à la coque"></div>
+          </div>
+          <img class="sv__fond" src="assets/scenes/derive-debris.webp" alt="" data-prof=".9">
+          <img class="sv__fond" src="assets/scenes/derive-vagues.webp" alt="" data-prof="1.2">
+        </div>
+      </div>
+      <div class="bulles">
+      <div class="bulle narration--queue-sn" style="left:10%; top:70%" data-debut="0.8" data-vitesse="1">
+          <p class="bulle__texte">Hilda arrive à se laisser porter sur une moitié de son bateau jusqu’aux îles Féroé.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--sv scene--sejour" id="s-sejour" data-duree="26">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/scenes/feroe-fond.webp" alt="La plage de galets des Féroé">
+          <div class="sv__calque" id="fer-ciel"></div>
+          <div class="sv__calque" id="fer-brume"></div>
+          <img class="sej__coque" src="assets/scenes/demi-coque.webp" alt="La coque échouée" data-prof=".2">
+          <!-- construction radeau -->
+          <img class="sej__radeau" id="sej-radeau" src="assets/scenes/radeau.webp" alt="Le radeau en construction">
+          <div class="sv__perso sej__fille" data-reagit="dx:2.5"><div class="respire respire--b"><img src="assets/scenes/fille.webp" alt="Hilda"></div></div>
+          <div class="sv__calque" id="fer-etincelles"></div>
+          <div class="sej__nuit" id="sej-nuit"></div>
+          <div class="sej__lune" id="sej-lune"></div>
+          <div class="sej__jours" id="sej-jours" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="bulles">
+        <div class="bulle bulle--queue-bg" style="left:50%; top:65%" data-qui="Hilda" data-debut="1.6" data-vitesse="0.12">
+          <p class="bulle__texte">Je vais devoir rester ici un moment.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+    <div class="bulle narration--queue-sn" style="left:10%; top:70%" data-debut="10.7" data-vitesse="0.12">
+          <p class="bulle__texte">Hilda passe alors plus d’une semaine sur place. Elle en profite pour continuer à étudier.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+     <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="15.7" data-vitesse="0.12">
+
+          <p class="bulle__texte">Ensuite, Hilda part vers l’Islande en radeau.</p>
+
+          <span class="bulle__fleche"></span>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--sv scene--rcalme" id="s-radeau-calme" data-duree="16">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/scenes/radeau-calme-fond.webp" alt="Une mer calme à l'aube">
+          <div class="sv__calque" id="rca-brume"></div>
+          <div class="sv__calque" id="rca-mer"></div>
+          <div class="sv__radeau sv__radeau--calme" data-reagit="dx:3, dy:.4">
+            <div class="flotte"><img class="sv__bois" src="assets/scenes/radeau.webp" alt="Un radeau"><img class="sv__fille sv__fille--radeau" src="assets/scenes/fille.webp" alt="Hilda sur le radeau"></div>
+          </div>
+          <!-- esprit fylgja -->
+          <div class="fylgja rca__fylgja" data-reagit="op:.9, dx:-3, dy:-1"><div class="fylgja__flotte"><img src="assets/scenes/fylgja.webp" alt="La fylgja, esprit guide"></div></div>
+          <img class="sv__fond" src="assets/scenes/radeau-calme-vagues.webp" alt="" data-prof="1.1">
+        </div>
+      </div>
+      <div class="bulles">
+
+      <div class="bulles">
+        <div class="bulle bulle--queue-bd" style="left:14%; top:8%" data-qui="Hilda" data-debut="1.2" data-vitesse="0.12">
+          <p class="bulle__texte">Si je reste ici trop longtemps, mes recherches n’avanceront jamais.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+      <div class="bulles">
+        <div class="bulle bulle--queue-bd" style="left:14%; top:60%" data-qui="Hilda" data-debut="3.2" data-vitesse="0.12">
+          <p class="bulle__texte">Je dois me dépêcher, même si mon bateau a été détruit.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+                  <div class="bulle narration--queue-sn" style="left:5%; top:90%" data-debut="6.2" data-vitesse="0.12">
+          <p class="bulle__texte">Soudain, une silhouette apparaît.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+
+      <div class="bulles">
+        <div class="bulle bulle--queue-bd" style="left:55%; top:8%" data-qui="Fylgia" data-debut="7.2" data-vitesse="0.12">
+          <p class="bulle__texte">Hilda… </p>
+          <span class="bulle__fleche"></span>
+        </div>
+      <div class="bulles">
+        <div class="bulle bulle--queue-bd" style="left:55%; top:15%" data-qui="Fylgia" data-debut="8.2" data-vitesse="0.12">
+          <p class="bulle__texte"> Rends-toi à la grotte de Rútshellir… </p>
+          <span class="bulle__fleche"></span>
+        </div>
+
+      <div class="bulles">
+        <div class="bulle bulle--queue-bd" style="left:20%; top:60%" data-qui="Hilda" data-debut="10.2" data-vitesse="0.12">
+          <p class="bulle__texte"> … </p>
+          <span class="bulle__fleche"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--sv scene--grotte" id="s-grotte" data-duree="20">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/scenes/grotte-fond.webp" alt="La grotte de Rútshellir, de nuit">
+          <div class="sv__calque" id="gro-poussiere"></div>
+          <img class="sv__fond gro__cristaux" src="assets/scenes/grotte-cristaux.webp" alt="">
+          <img class="sv__fond gro__rune" id="gro-rune" src="assets/scenes/grotte-rune.webp" alt="Une rune de protection gravée sur la pierre">
+          <div class="sv__perso gro__fille" data-reagit="dx:19, dy:.2"><div class="respire"><img src="assets/scenes/fille.webp" alt="Hilda"></div><div class="gro__pendentif" id="gro-pendentif"></div><div class="gro__torche"><i class="gro__lueur"></i><i class="gro__flamme"></i></div></div>
+          <div class="gro__ombre"></div>
+        </div>
+      </div>
+      <div class="bulles">
+        <div class="bulle narration--queue-sn" style="left:10%; top:70%" data-debut="0.8" data-vitesse="0.12">
+          <p class="bulle__texte">Elle finit par se rendre à la grotte de Rútshellir, où elle trouve une rune de protection.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:10%; top:70%" data-debut="5.8" data-vitesse="0.12">
+          <p class="bulle__texte">Elle retrouve l’apparition, qui est une Fylgja.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bg" style="left:46%; top:12%" data-qui="La Fylgja" data-debut="9.4" data-vitesse="0.12">
+          <p class="bulle__texte">Cette rune va te protéger dans ton voyage, Hilda.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bd" style="left:10%; top:24%" data-qui="La Fylgja" data-debut="13.2" data-vitesse="0.12">
+          <p class="bulle__texte">Tu en auras besoin, parce que ton périple va encore être long…</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:10%; top:70%" data-debut="16.6" data-vitesse="0.12">
+          <p class="bulle__texte">La Fylgja disparaît, et Hilda rentre avec la rune de protection.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--sv scene--plage" id="s-plage" data-duree="17">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/scenes/plage-fond.webp" alt="Une plage de sable noir sous les aurores">
+          <div class="sv__calque pla__aurore"></div>
+          <div class="sv__calque" id="pla-etoiles"></div>
+          <div class="sv__calque" id="pla-mer"></div>
+          <div class="pla__bateau" data-reagit="dx:-1, dy:.3"><div class="flotte"><img src="assets/ile/drakkar-seul.webp" alt="Un bateau presque neuf"><i class="pla__reflet"></i></div></div>
+          <div class="fylgja pla__fylgja" data-reagit="dx:2, dy:-.8"><div class="fylgja__flotte"><img src="assets/scenes/fylgja.webp" alt="La fylgja"></div></div>
+          <div class="sv__perso pla__fille" data-reagit="dx:15, dy:.3"><div class="respire respire--b"><img src="assets/scenes/fille.webp" alt="Hilda"></div></div>
+        </div>
+      </div>
+      <div class="bulles">
+        <div class="bulle narration--queue-sn" style="left:10%; top:10%" data-debut="0.8" data-vitesse="0.12">
+          <p class="bulle__texte">Au bout de plusieurs semaines, Hilda a fini ses recherches, et elle a surtout trouvé assez de matériaux et d’aide pour reconstruire un bateau.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:10%; top:10%" data-debut="6.2" data-vitesse="0.12">
+          <p class="bulle__texte">Elle découvre que les vikings ont organisé des raids sur l’Islande dans les années 860 et 870, et que la population de l’Islande est passée de 10 000 en 800 à 25 000 en 900.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:10%; top:10%" data-debut="12.8" data-vitesse="0.12">
+          <p class="bulle__texte">Après ça, elle retourne en mer, pour atteindre le Groenland.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- scenes groenland -->
+    <section class="scene scene--sv scene--groenland-x scene--gl1" id="s-gl-1" data-duree="12">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/groenland/gl1-fond.webp" alt="Approche">
+          <div class="gl__calque gl__milieu" data-prof="0.5"><img src="assets/groenland/gl1-milieu.webp" alt=""></div>
+          <div class="gl__bateau" data-reagit="dx:8, dy:.3"><div class="flotte"><img src="assets/ile/drakkar-seul.webp" alt="Le drakkar de Hilda"></div></div>
+          <div class="gl__calque gl__avant" data-prof="1.1"><img src="assets/groenland/gl1-avant.webp" alt=""></div>
+          <div class="gl__calque gl__effets" data-prof="1.4"><img src="assets/groenland/gl1-effets.webp" alt=""></div>
+          <div class="sv__calque" id="gl1-mer"></div>
+        </div>
+      </div>
+      <div class="bulles">
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="0.2" data-vitesse="0.12">
+          <p class="bulle__texte">Elle l’aperçoit au loin, puis elle l’atteint enfin.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bd" style="left:45%; top:15%" data-qui="Hilda" data-debut="1.0" data-vitesse="0.12">
+          <p class="bulle__texte">Le Groenland, enfin ! Cette île, droit devant, doit être sa côte.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="scene scene--sv scene--groenland-x scene--gl2" id="s-gl-2" data-duree="16">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/groenland/gl2-fond.webp" alt="Sur le dos de Lyngbakr">
+          <div class="sv__perso gl__fille" data-reagit="dx:30, dy:.3"><div class="respire respire--b"><img src="assets/scenes/fille.webp" alt="Hilda"></div></div>
+          <div class="gl__calque gl__monstre" data-reagit="dy:-9, zoom:1.08"><img src="assets/groenland/gl2-monstre.webp" alt="Calque monstre (gl2-monstre.webp)"></div>
+          <div class="gl__calque gl__avant" data-prof="1.1"><img src="assets/groenland/gl2-avant.webp" alt=""></div>
+          <div class="gl__calque gl__effets" data-prof="1.4"><img src="assets/groenland/gl1-effets.webp" alt=""></div>
+          <div class="sv__calque" id="gl2-mer"></div>
+        </div>
+      </div>
+      <div class="bulles">
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="1.0" data-vitesse="0.12">
+          <p class="bulle__texte">Au moment où elle descend de son bateau, l’île se met à bouger.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bd" style="left:10%; top:60%" data-qui="Hilda" data-debut="1.5" data-vitesse="0.12">
+          <p class="bulle__texte">Qu’est-ce qui se passe ?</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bg" style="left:50%; top:60%" data-qui="Hilda" data-debut="4.0" data-vitesse="0.12">
+          <p class="bulle__texte">Pourquoi le Groenland bouge ?</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%"" data-debut="7.0" data-vitesse="0.12">
+          <p class="bulle__texte">Hilda se rend compte qu’elle n’est pas au Groenland, mais sur quelque chose de vivant.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="11.8" data-vitesse="0.12">
+          <p class="bulle__texte">Elle court et saute sur son bateau, et se rend compte qu’il s’agit de Lyngbakr, une créature des mers gigantesque qui ressemble à une île.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--sv scene--groenland-x scene--gl3" id="s-gl-3" data-duree="15">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/groenland/gl3-fond.webp" alt="Fuite devant Hafgufa">
+          <div class="gl__calque gl__milieu" data-prof="0.5"><img src="assets/groenland/gl3-milieu.webp" alt=""></div>
+          <div class="gl__bateau gl__bateau--fuite" data-reagit="dx:10, dy:-.4"><div class="flotte"><img src="assets/ile/drakkar-seul.webp" alt="Le drakkar de Hilda"></div><div class="gl__vent" id="gl3-vent"></div></div>
+          <div class="gl__calque gl__monstre" data-reagit="dy:-9, zoom:1.08"><img src="assets/groenland/gl3-monstre.webp" alt="Calque monstre (gl3-monstre.webp)"></div>
+          <div class="gl__calque gl__avant" data-prof="1.1"><img src="assets/groenland/gl3-avant.webp" alt=""></div>
+          <div class="gl__calque gl__effets" data-prof="1.4"><img src="assets/groenland/gl3-effets.webp" alt=""></div>
+          <div class="sv__calque" id="gl3-mer"></div>
+        </div>
+      </div>
+      <div class="bulles">
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="0.8" data-vitesse="0.12">
+          <p class="bulle__texte">Hilda se retourne, et voit que Lyngbakr n’est pas seul. Un autre monstre marin est présent. Il s’agit de Hafgufa, qui attend, la gueule ouverte.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bd" style="left:60%; top:60%" data-qui="Hilda" data-debut="6.8" data-vitesse="0.12">
+          <p class="bulle__texte">Il faut que j’arrive à m’enfuir…</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="9.8" data-vitesse="0.12">
+          <p class="bulle__texte">Soudain, un vent puissant se lève, propulsant Hilda loin des monstres.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--sv scene--groenland-x scene--gl4" id="s-gl-4" data-duree="24">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/groenland/gl4-fond.webp" alt="Arrivée au Groenland">
+          <div class="gl__bateau2" data-reagit="dx:12, dy:.2"><div class="flotte"><img src="assets/ile/drakkar-seul.webp" alt="Le drakkar de Hilda"></div></div>
+          <div class="gl__calque gl__avant" data-prof="1.1"><img src="assets/groenland/gl4-avant.webp" alt=""></div>
+          <div class="gl__calque gl__effets" data-prof="1.4"><img src="assets/groenland/gl1-effets.webp" alt=""></div>
+          <div class="sv__calque" id="gl4-mer"></div>
+        </div>
+      </div>
+      <div class="bulles">
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="0.8" data-vitesse="0.12">
+          <p class="bulle__texte">À cause de leur grande taille, les monstres ne peuvent pas rattraper la jeune femme assez vite, et celle-ci s’enfuit vers le Groenland.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="6.4" data-vitesse="0.12">
+          <p class="bulle__texte">Une fois arrivée, elle s’installe et étudie à nouveau. Les vikings ne se sont pas installés au Groenland, donc elle ne continue pas son étude de la population.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="12.6" data-vitesse="0.12">
+          <p class="bulle__texte">En revanche, ils ont bien continué leurs raids jusqu’au Groenland, comme le montrent les vestiges qu’elle a visités. On date ces expéditions à un peu avant l’an 1000.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="19.4" data-vitesse="0.12">
+          <p class="bulle__texte">Après quelques jours de plus, elle se rend à sa dernière destination : le Vinland.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- scenes vinland -->
+    <section class="scene scene--sv scene--vintempete" id="s-vin-tempete" data-duree="16">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/scenes/vin-tempete-fond.webp" alt="Une nouvelle tempête de nuit" data-prof=".25">
+          <img class="sv__fond vt__eclair" src="assets/scenes/vin-tempete-eclair.webp" alt="">
+          <div class="sv__calque" id="vt-pluie"></div>
+          <div class="vt__draugr" data-reagit="dx:-7, dy:2, zoom:1.5, op:.95"><div class="vt__flotte"><img src="assets/scenes/mage.webp" alt="Le draugr"></div></div>
+          <div class="vt__bateau" data-reagit="dx:2, dy:.4"><div class="flotte tangue"><img src="assets/ile/drakkar-seul.webp" alt="Le drakkar de Hilda"></div></div>
+          <img class="sv__fond" src="assets/scenes/vin-tempete-vagues.webp" alt="" data-prof="1.2">
+          <div class="sv__calque vt__flash"></div>
+        </div>
+      </div>
+      <div class="bulles">
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="0.6" data-vitesse="0.12">
+          <p class="bulle__texte">Sur le chemin, elle retrouve le Draugr qui l’a maudite.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bg" style="left:60%; top:6%" data-qui="Le draugr" data-debut="4.4" data-vitesse="0.12">
+          <p class="bulle__texte">Je ne te laisserai pas aller plus loin !</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bd" style="left:20%; top:60%" data-qui="Hilda" data-debut="8.0" data-vitesse="0.12">
+          <p class="bulle__texte">Je m’en fiche, je vais prouver que le Vinland existe !</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bd" style="left:20%; top:60%" data-qui="Hilda" data-debut="11.8" data-vitesse="0.12">
+          <p class="bulle__texte">Je vais retrouver le trésor de mes ancêtres, peu importe ce qui se dresse sur ma route.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--sv scene--vincombat" id="s-vin-combat" data-duree="18">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/scenes/vin-tempete-fond.webp" alt="Le combat dans la tempête">
+          <img class="sv__fond vt__eclair" src="assets/scenes/vin-tempete-eclair.webp" alt="">
+          <div class="sv__calque" id="vc-pluie"></div>
+          <div class="vc__draugr" id="vc-draugr"><div class="vt__flotte"><img src="assets/scenes/mage.webp" alt="Le draugr attaque"></div></div>
+          <div class="vt__bateau" data-reagit="dx:1, dy:.3"><div class="flotte tangue"><img src="assets/ile/drakkar-seul.webp" alt="Le drakkar de Hilda"></div>
+            <!-- halo rune -->
+            <div class="vc__halo" id="vc-halo"><i></i></div>
+          </div>
+          <div class="fylgja vc__fylgja" id="vc-fylgja"><div class="fylgja__flotte"><img src="assets/scenes/fylgja.webp" alt="La fylgja"></div></div>
+          <img class="vc__hache" id="vc-hache" src="assets/scenes/hache.webp" alt="La hache de la fylgja">
+          <img class="sv__fond" src="assets/scenes/vin-tempete-vagues.webp" alt="" data-prof="1.2">
+          <div class="sv__calque vt__flash" id="vc-flash"></div>
+        </div>
+      </div>
+      <div class="bulles">
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="0.8" data-vitesse="0.12">
+          <p class="bulle__texte">Après ces paroles, la rune se met à briller, et la Fylgja apparaît.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="5.2" data-vitesse="0.12">
+          <p class="bulle__texte">Celle-ci matérialise une hache, qu’elle donne à Hilda pour combattre le Draugr.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="10.0" data-vitesse="0.12">
+          <p class="bulle__texte">Hilda attrape la hache, et vainc son ennemi.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="13.8" data-vitesse="0.12">
+          <p class="bulle__texte">La Fylgja disparaît avant même qu’Hilda puisse la remercier.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--sv scene--vinrivage" id="s-vin-rivage" data-duree="16">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/scenes/vin-rivage-fond.webp" alt="Les côtes de Terre-Neuve" data-prof=".2">
+          <div class="sv__calque" id="vr-mer"></div>
+          <div class="vr__bateau" data-prof=".8"><img src="assets/ile/drakkar-seul.webp" alt="Le drakkar échoué sur la plage"></div>
+          <div class="sv__perso vr__fille" data-reagit="dx:14, dy:-.4"><div class="respire respire--b"><img src="assets/scenes/fille.webp" alt="Hilda"></div></div>
+          <img class="sv__fond" src="assets/scenes/vin-rivage-avant.webp" alt="" data-prof="1.2">
+          <div class="vr__semaines" id="vr-semaines" aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="bulles">
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="0.8" data-vitesse="0.12">
+          <p class="bulle__texte">Après l’affrontement, Hilda arrive enfin en Terre-Neuve, au Canada.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bd" style="left:40%; top:60%" data-qui="Hilda" data-debut="4.8" data-vitesse="0.12">
+          <p class="bulle__texte">C’est le Vinland !</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bd" style="left:40%; top:60%" data-qui="Hilda" data-debut="7.6" data-vitesse="0.12">
+          <p class="bulle__texte">J’y suis enfin !</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="10.4" data-vitesse="0.12">
+          <p class="bulle__texte">Hilda accoste, et se lance directement à la recherche des vestiges de sa famille.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene scene--sv scene--vinruines" id="s-vin-ruines" data-duree="34">
+      <div class="sv__zoom" data-zoom>
+        <div class="sv__cadre" style="--ratio:1.6" data-reagit="zoom:1.05">
+          <img class="sv__fond" src="assets/scenes/vin-ruines-fond.webp" alt="Les ruines vikings du Vinland" data-prof=".2">
+          <div class="sv__calque" id="vu-lucioles"></div>
+          <div class="sv__perso vu__fille" data-reagit="dx:5, dy:.2"><div class="respire"><img src="assets/scenes/fille.webp" alt="Hilda"></div></div>
+          <img class="sv__fond vu__tresor" src="assets/scenes/vin-ruines-tresor.webp" alt="Un coffre rempli de trésors vikings">
+          <div class="vu__scintille" id="vu-scintille"></div>
+          <div class="fylgja vu__fylgja" id="vu-fylgja"><div class="fylgja__flotte"><img src="assets/scenes/fylgja.webp" alt="La fylgja, ancêtre de Hilda"></div></div>
+          <img class="sv__fond" src="assets/scenes/vin-ruines-avant.webp" alt="" data-prof="1.2">
+        </div>
+      </div>
+      <div class="bulles">
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="0.8" data-vitesse="0.12">
+          <p class="bulle__texte">Après deux jours de recherches, elle les trouve enfin.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bd" style="left:8%; top:60%" data-qui="Hilda" data-debut="4.8" data-vitesse="0.12">
+          <p class="bulle__texte">J’ai enfin récupéré les trésors de ma famille.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bg" style="left:40%; top:60%" data-qui="Hilda" data-debut="8.8" data-vitesse="0.12">
+          <p class="bulle__texte">Avec tout ça, personne ne pourra me dire que j’ai tort de croire en l’existence du Vinland.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bg" style="left:72%; top:10%" data-qui="La Fylgja" data-debut="13.4" data-vitesse="0.12">
+          <p class="bulle__texte">Tu as raison, Hilda. Tu as enfin retrouvé nos trésors.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="17.4" data-vitesse="0.12">
+          <p class="bulle__texte">La jeune historienne comprend alors que la Fylgja faisait à l’origine partie de ses ancêtres, mais qu’elle était revenue sous la forme d’« esprit protecteur » pour aider Hilda dans sa quête.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-bd" style="left:8%; top:60%" data-qui="Hilda" data-debut="24.6" data-vitesse="0.12">
+          <p class="bulle__texte">Merci pour tout.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle narration--queue-sn" style="left:5%; top:85%" data-debut="28.0" data-vitesse="0.12">
+          <p class="bulle__texte">Hilda passe encore quelques jours au Canada, puis reprend son voyage pour rentrer chez elle, en Norvège, sans encombre cette fois.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- dataviz population -->
+    <section class="scene scene--dataviz" id="s-dataviz">
+      <div class="dv__ciel"></div>
+      <div class="dv__calque" id="dv-etoiles"></div>
+      <div class="dv__mer"><div class="dv__calque" id="dv-mer"></div></div>
+
+      <header class="dv__titre">
+        <span class="dv__titre-sur">Le registre du skald</span>
+        <h2>Qui compte le plus de monde&nbsp;?</h2>
+        <span class="dv__titre-sous">Les raiders et les terres qu'ils ont touchées, de 700 à 1100</span>
+      </header>
+
+      <div class="dv__frise" id="dv-frise">
+        <div class="dv__ligne"></div>
+        <div id="dv-jalons"></div>
+        <div class="dv__bateau" id="dv-bateau"><img src="assets/ile/drakkar-seul.webp" alt="Un drakkar"></div>
+      </div>
+      <div class="dv__annee" id="dv-annee" aria-live="polite"></div>
+
+      <div class="dv__rang dv__rang--a" id="dv-rang-a">
+        <div class="dv__legende">
+          <span class="dv__nom">Scandinavie</span>
+          <span class="dv__sous">Norvège · Suède · Danemark</span>
+          <span class="dv__val" id="dv-val-a">0</span>
+        </div>
+        <div class="dv__boucliers" id="dv-bouc-a"></div>
+        <div class="dv__poutre"></div>
+      </div>
+
+      <div class="dv__rang dv__rang--b" id="dv-rang-b">
+        <div class="dv__legende">
+          <span class="dv__nom">Terres atteintes</span>
+          <span class="dv__sous">Royaume-Uni · Islande · îles Féroé</span>
+          <span class="dv__badge" id="dv-badge">dépasse la Scandinavie</span>
+          <span class="dv__val" id="dv-val-b">0</span>
+        </div>
+        <div class="dv__boucliers" id="dv-bouc-b"></div>
+        <div class="dv__poutre"></div>
+      </div>
+
+      <p class="dv__note"><span class="dv__mini-bouclier"></span> = 100&nbsp;000 habitants (arrondi) · population estimée </p>
+
+      <div class="bulles">
+        <div class="bulle bulle--queue-hg" style="left:8%; top:69%" data-qui="À retenir" data-debut="19" data-vitesse="0.09" data-reste="3">
+          <p class="bulle__texte">Dès l'an 900, les terres touchées par les raids comptent plus d'habitants que toute la Scandinavie.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+        <div class="bulle bulle--queue-hd" style="left:38%; top:69%" data-qui="À retenir" data-debut="30" data-vitesse="0.09" data-reste="9">
+          <p class="bulle__texte">En 1100, elles sont 2,2 fois plus nombreuses. Les raids ont frappé des terres bien plus peuplées que leur point de départ.</p>
+          <span class="bulle__fleche"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- calques communs -->
+    <div class="chapitre" id="chapitre" aria-live="polite">
+      <span class="chapitre__label">Chapitre</span>
+      <span class="chapitre__num">I</span>
+      <span class="chapitre__titre"></span>
+    </div>
+    <ol class="parcours" id="parcours" aria-label="Progression"></ol>
+
+    <div class="vague vague--arriere" id="vague-arriere"><img src="assets/vague-opaquee.webp" alt=""></div>
+    <div class="vague vague--avant" id="vague-avant"><img src="assets/vague-opaquee.webp" alt=""></div>
+    <div class="rideau" id="rideau"><img src="assets/fondu-noir.webp" alt=""></div>
+    <div class="vignette"></div>
+  </main>
+
+  <!-- bouton son (fixe) -->
+  <button type="button" class="btn-son" id="btn-son" aria-pressed="false" aria-label="Activer le son">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#2f1a0e"/>
+      <circle cx="50" cy="50" r="43" fill="#f3e6c4"/>
+      <path class="quartier" fill="#8a3a30" d="M50 50V7A43 43 0 0 1 93 50ZM50 50V93A43 43 0 0 1 7 50Z"/>
+      <circle cx="50" cy="50" r="43" fill="none" stroke="#e8a85a" stroke-width="4"/>
+      <g fill="#2f1a0e">
+        <circle cx="50" cy="11" r="3"/><circle cx="89" cy="50" r="3"/>
+        <circle cx="50" cy="89" r="3"/><circle cx="11" cy="50" r="3"/>
+      </g>
+      <circle cx="50" cy="50" r="29" fill="#1c1430" stroke="#e8a85a" stroke-width="4"/>
+      <!-- corne de guerre -->
+      <path d="M29 61C43 62 53 54 58 32L70 37C66 63 49 74 30 69Z"
+            fill="#f3e6c4" stroke="#e8a85a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M46 56L51 68M56 44L66 49" stroke="#8a3a30" stroke-width="4"/>
+      <g class="ondes" fill="none" stroke="#e8a85a" stroke-width="3.5" stroke-linecap="round">
+        <path d="M50 29Q42 30 39 38"/><path d="M48 23Q35 24 31 37"/>
+      </g>
+      <path class="croix" d="M31 31L69 69M69 31L31 69" stroke="#d24b3b" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+    <span class="btn-son__info">Sonne le cor !</span></button>
+</body>
+</html>
