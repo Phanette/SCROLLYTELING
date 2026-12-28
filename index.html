@@ -11,11 +11,15 @@
   <link rel="stylesheet" href="app.css">
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="cadre.js" defer></script>
   <script src="bitmap-intro.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="son.js" defer></script>
 </head>
 <body>
 
+  <section id="ecran">
+  <p class="tourner">↻ Tourne ton écran pour mieux voir</p>
   <main id="stage">
 
     <!-- intro bitmap -->
@@ -830,6 +834,7 @@
     <div class="rideau" id="rideau"><img src="assets/fondu-noir.webp" alt=""></div>
     <div class="vignette"></div>
   </main>
+  </section>
 
   <!-- bouton son (fixe) -->
   <button type="button" class="btn-son" id="btn-son" aria-pressed="false" aria-label="Activer le son">

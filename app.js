@@ -2,8 +2,8 @@
   'use strict';
 
   const fxRnd = (a, b) => a + Math.random() * (b - a);
-  const largeur = () => window.innerWidth;
-  const hauteur = () => window.innerHeight;
+  const largeur = () => document.getElementById('stage').clientWidth;
+  const hauteur = () => document.getElementById('stage').clientHeight;
 
   const DERIVE_PROF = { dx: -5, dy: 0 };   /* deplacement profondeur */
 
@@ -69,6 +69,7 @@
   }
 
   window.placerBulles = function (tl, scene, t) {
+    scene.dataset.t0 = t;                  /* début de la scène, lu par son.js */
     const bulles = Array.from(scene.querySelectorAll('.bulle'));
     bulles.forEach((b, i) => {
       const p = b.querySelector('.bulle__texte');
@@ -281,7 +282,7 @@
     for (let i = 0; i < 14; i++) {
       fab(calque, 'fx-embrun', {
         left: fxRnd(24, 82) + '%', top: '92.5%',
-        '--dx': fxRnd(-5, 5).toFixed(1) + 'vw',
+        '--dx': fxRnd(-5, 5).toFixed(1) + 'cqw',
         animationDelay: fxRnd(-2, 0).toFixed(2) + 's',
         animationDuration: fxRnd(.9, 1.7).toFixed(2) + 's',
       }, 'i');
@@ -545,8 +546,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 /* raccourcis dom */
 const $ = (s) => document.querySelector(s);
-const vh = () => window.innerHeight;
-const vw = () => window.innerWidth;
+const vh = () => document.getElementById('stage').clientHeight;
+const vw = () => document.getElementById('stage').clientWidth;
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 /* elements scenes */
@@ -765,8 +766,8 @@ MOUTON.forEach((c) => {
 /* personnage coucou */
 
 const configCoucou = {
-  top: '70vh',     /* position verticale */
-  left: '46vw',    /* position horizontale */
+  top: '70cqh',     /* position verticale */
+  left: '46cqw',    /* position horizontale */
   k: 2.5         /* echelle taille */
 };
 
@@ -865,10 +866,10 @@ const tl = gsap.timeline({
   defaults: { ease: 'none' },
 
   scrollTrigger: {
-    trigger: stage,
+    trigger: '#ecran',
     start: 'top top',
     end: () => '+=' + Math.round(tl.duration() * PX_PAR_UNITE),
-    pin: true,
+    pin: '#ecran',
     scrub: 1,
     anticipatePin: 1,
     invalidateOnRefresh: true,
@@ -1302,8 +1303,8 @@ const panneaux = TRANSITIONS_DECORS.map((d) => {
     el.style.top = sp.top + '%';
     if (sp.img) { el.src = sp.img; el.alt = ''; el.style.width = sp.px + 'px'; }
     if (sp.w) {
-      el.style.width = sp.w + 'vw';
-      el.style.height = (sp.w * 24 / 68) + 'vw';
+      el.style.width = sp.w + 'cqw';
+      el.style.height = (sp.w * 24 / 68) + 'cqw';
     }
     box.appendChild(el);
     sp.anim(el);
@@ -1823,15 +1824,15 @@ window.addEventListener('load', () => {
   ScrollTrigger.refresh();
 });
 
-//SON : bulles + vent + bouton bouclie Fichiers attendus (mp3, wav ou ogg) :
+// SON : bruit des bulles + bouton. Les ambiances et les effets sont dans son.js.
+// Fichier attendu : assets/son/voix (mp4, mp3, wav ou ogg)
  
 (function () {
   'use strict';
 
   const REGLAGES = {
     dossier: 'assets/son/',
-    volumeBulle: 0.45,      // 0 à 1
-    volumeVent: 0.18,       // 0 à 1
+    volumeBulle: 0.2,       // 0 à 1
     delaiMini: 350,         // ms minimum entre deux sons de bulle
     hauteurAleatoire: 0.18, // la chèvre change un peu de voix à chaque bulle (0 = jamais)
   };
@@ -1839,13 +1840,10 @@ window.addEventListener('load', () => {
   let actif = false;
   let ctx = null;          // Web Audio (sons de secours)
   let bulle = null;        // <audio> ou null
-  let vent = null;         // <audio> ou null
-  let gainVent = null;     // vent de secours
-  let fonduVent = null;
 
-  /* essaie mp3, puis wav, puis ogg */
+  /* essaie mp4, mp3, wav, puis ogg */
   function charger(nom) {
-    const exts = ['mp3', 'wav', 'ogg'];
+    const exts = ['mp4', 'mp3', 'wav', 'ogg'];
     return new Promise((ok) => {
       const essai = (i) => {
         if (i >= exts.length) return ok(null);
@@ -1859,37 +1857,7 @@ window.addEventListener('load', () => {
     });
   }
   charger('voix').then((a) => { bulle = a; });
-  charger('vent').then((a) => {
-    vent = a;
-    if (vent) {
-      vent.loop = true;
-      vent.volume = 0;
-      if (gainVent) gainVent.gain.value = 0;
-      if (actif) reglerVent(true);
-    }
-  });
-
   /* ---------- sons de secours ---------- */
-  function creerVentSynth() {
-    const duree = 4, buf = ctx.createBuffer(1, ctx.sampleRate * duree, ctx.sampleRate);
-    const d = buf.getChannelData(0);
-    let v = 0;
-    for (let i = 0; i < d.length; i++) {
-      v = (v + 0.02 * (Math.random() * 2 - 1)) / 1.02;
-      d[i] = v * 3.5;
-    }
-    const src = ctx.createBufferSource();
-    src.buffer = buf; src.loop = true;
-    const filtre = ctx.createBiquadFilter();
-    filtre.type = 'lowpass'; filtre.frequency.value = 500;
-    const lfo = ctx.createOscillator(), amp = ctx.createGain();
-    lfo.frequency.value = 0.09; amp.gain.value = 260;
-    lfo.connect(amp).connect(filtre.frequency);
-    gainVent = ctx.createGain(); gainVent.gain.value = 0;
-    src.connect(filtre).connect(gainVent).connect(ctx.destination);
-    src.start(); lfo.start();
-  }
-
   function boingSynth() {
     const t = ctx.currentTime;
     const o = ctx.createOscillator(), g = ctx.createGain();
@@ -1919,27 +1887,6 @@ window.addEventListener('load', () => {
     }
   }
 
-  function reglerVent(on) {
-    clearInterval(fonduVent);
-    if (vent) {
-      if (gainVent) gainVent.gain.value = 0;
-      if (on) vent.play().catch(() => {});
-      const cible = on ? REGLAGES.volumeVent : 0;
-      fonduVent = setInterval(() => {
-        const ecart = cible - vent.volume;
-        if (Math.abs(ecart) < 0.01) {
-          vent.volume = cible;
-          clearInterval(fonduVent);
-          if (!on) vent.pause();
-        } else {
-          vent.volume = Math.max(0, Math.min(1, vent.volume + ecart * 0.15));
-        }
-      }, 40);
-    } else if (gainVent) {
-      gainVent.gain.setTargetAtTime(on ? REGLAGES.volumeVent : 0, ctx.currentTime, 0.4);
-    }
-  }
-
   /* ---------- bouton bouclier ---------- */
   const btn = document.getElementById('btn-son');
 
@@ -1950,24 +1897,20 @@ window.addEventListener('load', () => {
     btn.setAttribute('aria-label', actif ? 'Couper le son' : 'Activer le son');
     if (actif) {
       const AC = window.AudioContext || window.webkitAudioContext;
-      if (!ctx && AC) { ctx = new AC(); creerVentSynth(); }
+      if (!ctx && AC) ctx = new AC();
       if (ctx) ctx.resume();
-      reglerVent(true);
       jouerBulle();
     } else {
       if (bulle) bulle.pause();
-      reglerVent(false);
     }
   });
 
   document.addEventListener('visibilitychange', () => {
     if (!actif) return;
     if (document.hidden) {
-      if (vent) vent.pause();
       if (ctx) ctx.suspend();
     } else {
       if (ctx) ctx.resume();
-      reglerVent(true);
     }
   });
 
