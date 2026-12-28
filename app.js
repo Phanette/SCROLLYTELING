@@ -1825,13 +1825,13 @@ window.addEventListener('load', () => {
 });
 
 // SON : bruit des bulles + bouton. Les ambiances et les effets sont dans son.js.
-// Fichier attendu : assets/son/voix (mp4, mp3, wav ou ogg)
+// Fichier attendu : son/voix (mp4, mp3, wav ou ogg)
  
 (function () {
   'use strict';
 
   const REGLAGES = {
-    dossier: 'assets/son/',
+    dossier: 'son/',
     volumeBulle: 0.2,       // 0 à 1
     delaiMini: 350,         // ms minimum entre deux sons de bulle
     hauteurAleatoire: 0.18, // la chèvre change un peu de voix à chaque bulle (0 = jamais)

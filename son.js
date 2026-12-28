@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  const DOSSIER = 'assets/son/';
+  const DOSSIER = 'son/';
   const VOLUME_GENERAL = 1;       // 0 à 1
   const FONDU = 1.5;              // secondes pour passer d'une ambiance à l'autre
   const RECOUVREMENT = 2;         // secondes de fondu quand une boucle recommence
